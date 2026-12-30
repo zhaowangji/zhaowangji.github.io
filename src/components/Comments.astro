@@ -1,0 +1,85 @@
+---
+const GISCUS_CONFIG = {
+  repo: "zhaowangji/zhaowangji.github.io",
+  repoId: "R_kgDOWnQR-Q",
+  category: "Announcements",
+  categoryId: "DIC_kwDOWnQR-c4DOugp",
+  mapping: "pathname",
+  strict: "0",
+  reactionsEnabled: "1",
+  emitMetadata: "0",
+  inputPosition: "top",
+  lang: "zh-CN",
+};
+---
+
+<section
+  id="giscus-comments"
+  class="border-border mt-10 border-t pt-8"
+  aria-label="Comments"
+>
+  <div id="giscus-container" data-giscus={JSON.stringify(GISCUS_CONFIG)}></div>
+</section>
+
+<script>
+  function getGiscusTheme(): "dark" | "light" {
+    return document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
+  }
+
+  function syncGiscusTheme() {
+    const iframe = document.querySelector<HTMLIFrameElement>(
+      "iframe.giscus-frame"
+    );
+    if (!iframe?.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: getGiscusTheme() } } },
+      "https://giscus.app"
+    );
+  }
+
+  function mountGiscus() {
+    const container = document.getElementById("giscus-container");
+    if (!container) return;
+
+    const raw = container.dataset.giscus;
+    if (!raw) return;
+    const cfg = JSON.parse(raw) as Record<string, string>;
+
+    container.innerHTML = "";
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.setAttribute("data-repo", cfg.repo);
+    script.setAttribute("data-repo-id", cfg.repoId);
+    script.setAttribute("data-category", cfg.category);
+    script.setAttribute("data-category-id", cfg.categoryId);
+    script.setAttribute("data-mapping", cfg.mapping);
+    script.setAttribute("data-strict", cfg.strict);
+    script.setAttribute("data-reactions-enabled", cfg.reactionsEnabled);
+    script.setAttribute("data-emit-metadata", cfg.emitMetadata);
+    script.setAttribute("data-input-position", cfg.inputPosition);
+    script.setAttribute("data-theme", getGiscusTheme());
+    script.setAttribute("data-lang", cfg.lang);
+    script.setAttribute("data-loading", "lazy");
+    container.appendChild(script);
+  }
+
+  let observerInstalled = false;
+  function ensureThemeObserver() {
+    if (observerInstalled) return;
+    observerInstalled = true;
+    const observer = new MutationObserver(syncGiscusTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    mountGiscus();
+    ensureThemeObserver();
+  });
+</script>
