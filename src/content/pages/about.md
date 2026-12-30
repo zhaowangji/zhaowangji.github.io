@@ -1,37 +1,14 @@
 ---
 title: "About"
-description: "A bit about me and this blog."
+description: "关于我与这个博客。"
 ---
 
-AstroPaper is a minimal, accessible and SEO-friendly blog theme built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/).
+你好，我是 **Wangji Zhao**，机器人方向博士生，主要关注空间环境下的大型装配体、在轨装配与空间机器人系统。
 
-![Astro Paper](@/assets/images/astropaper-og.jpg)
+这个博客用于沉淀长期可复用的内容：
 
-AstroPaper provides a solid foundation for blogs, or even portfolios\_ with full markdown support, built-in dark mode, and a clean layout that works out-of-the-box.
+- **研究笔记**：机器人动力学、控制、仿真（MuJoCo）与空间在轨装配相关推导与调研。
+- **工程实践**：工具链配置、Linux 与自动化工作流总结。
+- **个人随笔**：阶段性思考与生活记录。
 
-The blog posts in this theme also serve as guides, docs or example articles\_ making AstroPaper a flexible starting point for your next content-driven site.
-
-## Features
-
-AstroPaper comes with a set of useful features that make content publishing easy and effective:
-
-- SEO-friendly
-- Fast performance
-- Light & dark mode
-- Highly customizable
-- Organizable blog posts
-- Responsive & accessible
-- Static search with [PageFind](https://pagefind.app/)
-- Automatic social image generation
-
-and so much more.
-
-## Show your support
-
-If you like [AstroPaper](https://github.com/satnaing/astro-paper), consider giving it a star ⭐️.
-
-Found a bug 🐛 or have an improvement ✨ in mind? Feel free to open an [issue](https://github.com/satnaing/astro-paper/issues), submit a [pull request](https://github.com/satnaing/astro-paper/pulls) or start a [discussion](https://github.com/satnaing/astro-paper/discussions).
-
-If you find this theme helpful, you can also [sponsor me on GitHub](https://github.com/sponsors/satnaing) or [buy me a coffee](https://buymeacoffee.com/satnaing) to show your support — every penny counts.
-
-Kyay zuu! 🙏🏼
+如果你想交流或讨论某篇文章，可以直接在文末通过 GitHub Discussions（Giscus）留言，或通过首页的 GitHub / 邮箱联系我。
