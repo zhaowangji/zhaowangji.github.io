@@ -5,7 +5,7 @@ export default defineAstroPaperConfig({
     url: "https://zhaowangji.github.io",
     title: "Zhao Wangji",
     description: "个人博客：记录机器人、空间在轨装配、工程实践与个人随笔。",
-    author: "Wangji Zhao",
+    author: "zhaowangji",
     profile: "https://github.com/zhaowangji",
     ogImage: "default-og.jpg",
     lang: "zh-CN",
