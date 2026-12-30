@@ -31,3 +31,6 @@ public/pagefind
 
 # docker compose
 compose.override.yaml
+
+# local convenience junction/symlink to src/content/posts
+/posts

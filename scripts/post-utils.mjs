@@ -30,11 +30,13 @@ export function resolvePostPath(rawInput) {
   const cleaned = rawInput.trim();
   const withExt = /\.(md|mdx)$/i.test(cleaned) ? cleaned : `${cleaned}.md`;
 
-  if (path.isAbsolute(withExt)) return withExt;
-  if (fs.existsSync(path.resolve(process.cwd(), withExt))) {
-    return path.resolve(process.cwd(), withExt);
-  }
-  return path.join(POSTS_DIR, withExt);
+  const candidate = path.isAbsolute(withExt)
+    ? withExt
+    : fs.existsSync(path.resolve(process.cwd(), withExt))
+      ? path.resolve(process.cwd(), withExt)
+      : path.join(POSTS_DIR, withExt);
+
+  return fs.existsSync(candidate) ? fs.realpathSync(candidate) : candidate;
 }
 
 export function getTitleFromPath(filePath) {
